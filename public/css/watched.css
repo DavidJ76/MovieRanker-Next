@@ -1,0 +1,44 @@
+/* MovieRanker watched-list controls; uses the existing dark/purple design. */
+.mr-home .watched-card-wrap { min-width: 0; position: relative; display: flex; flex-direction: column; }
+.mr-home .watched-card-wrap > .mr-trending-card { flex: 1 1 auto; min-width: 0; }
+.mr-home .watched-row-wrap { display: flex; gap: 10px; align-items: center; }
+.mr-home .watched-row-wrap > .mr-ranking-row { flex: 1; min-width: 0; }
+.watched-toggle {
+  border: 1px solid #776393; background: rgba(20, 16, 32, .94);
+  color: #f1eafa; border-radius: 9px; padding: 7px 9px; font-family: inherit; line-height: 1.25;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.watched-toggle:hover { border-color: #c2a6ff; background: #312445; }
+.watched-toggle[aria-pressed="true"] { color: #e8dcff; background: #5c407f; border-color: #af90ed; }
+.watched-toggle:disabled { opacity: .6; cursor: progress; }
+.watched-toggle:focus-visible { outline: 2px solid #d6baff; outline-offset: 2px; }
+.mr-home .watched-card-wrap > .watched-toggle {
+  position: absolute; z-index: 3; right: 15px; top: 15px;
+  max-width: calc(100% - 30px); white-space: normal;
+}
+.mr-home .watched-row-wrap > .watched-toggle { flex: none; }
+.movie-watch-toggle { margin-top: 13px; padding: 11px 15px; font-size: 14px; }
+.watched-page .watched-main { width: min(1150px, calc(100% - 36px)); margin: 42px auto 90px; }
+.watched-page .watched-main h1 { margin: 0 0 6px; color: #fff; font-size: clamp(30px, 4vw, 44px); }
+.watched-page .watched-intro { color: #b9aed0; margin-bottom: 28px; }
+.watched-page .watched-status { color: #c5b8de; min-height: 22px; margin: 14px 0; }
+.watched-page .watched-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 19px; }
+.watched-page .watched-item { border: 1px solid #433550; background: #191622; border-radius: 14px; overflow: hidden; display:flex; flex-direction:column; }
+.watched-page .watched-link { display:block; color: #f4edfc; text-decoration:none; flex:1; }
+.watched-page .watched-link:hover h2 { color: #c9a5ff; }
+.watched-page .watched-poster { width: 100%; aspect-ratio:2/3; object-fit:cover; background:#2d2340; display:block; }
+.watched-page .watched-placeholder { display:grid; place-items:center; aspect-ratio:2/3; background:#2d2340; color:#d4c9e4; }
+.watched-page .watched-info { padding: 12px 12px 4px; }
+.watched-page .watched-info h2 { margin:0 0 4px; font-size:15px; line-height:1.35; }
+.watched-page .watched-info p { margin:0 0 8px; font-size:13px; color:#a89abc; }
+.watched-page .watched-remove { margin: 8px 12px 12px; cursor:pointer; border-radius:8px; border:1px solid #665179; background:transparent; color:#e9ddf4; padding:9px 11px; }
+.watched-page .watched-remove:hover { background:#312445; }
+@media(max-width:1050px){ .watched-page .watched-grid{grid-template-columns:repeat(4,minmax(0,1fr));} }
+@media(max-width:800px){ .watched-page .watched-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media(max-width:560px){
+ .watched-page .watched-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .mr-home .watched-row-wrap{align-items:stretch;gap:6px;}
+ .mr-home .watched-row-wrap > .watched-toggle{padding:4px 6px; font-size:11px; max-width:85px; white-space:normal;}
+ .watched-page .watched-main{width:calc(100% - 28px);}
+}

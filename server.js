@@ -14,6 +14,7 @@ const moviesRoutes = require('./routes/movies');
 const profileRoutes = require('./routes/profile');
 const recommendationsRoutes = require('./routes/recommendations');
 const tmdbRoutes = require('./routes/tmdb');
+const watchedRoutes = require('./routes/watched');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -49,6 +50,7 @@ app.use('/api/movies', moviesRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/recommendations', recommendationsRoutes);
 app.use('/api/tmdb', tmdbRoutes);
+app.use('/api/watched', watchedRoutes);
 
 app.use(express.static(path.join(__dirname, 'public')));
 

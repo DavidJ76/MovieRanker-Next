@@ -5,3 +5,4 @@ node_modules/
 .movieranker-backups/
 files/
 *.log
+.watched-backups/

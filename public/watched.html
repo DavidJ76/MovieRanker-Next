@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Watched Movies — MovieRanker</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/watched.css">
+</head>
+<body class="watched-page">
+  <header class="site-header">
+    <div class="page-container navigation">
+      <a href="/" class="site-logo" aria-label="MovieRanker home">Movie<span>Ranker</span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a href="/#browse">Movies</a>
+        <a href="/#leaderboard">Top Rated</a>
+        <a href="/watched.html" aria-current="page">Watched</a>
+      </nav>
+      <div id="accountArea" class="account-area"></div>
+    </div>
+  </header>
+  <main class="watched-main">
+    <h1>My Watched Movies</h1>
+    <p class="watched-intro" id="watchedCount">Keep track of everything you've seen.</p>
+    <p id="watchedStatus" class="watched-status" role="status" aria-live="polite">Loading watched movies…</p>
+    <div id="watchedGrid" class="watched-grid" aria-label="My watched movies"></div>
+  </main>
+  <script defer src="/js/account.js"></script>
+  <script defer src="/js/watchedPage.js"></script>
+</body>
+</html>
